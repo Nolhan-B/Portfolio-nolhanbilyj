@@ -1,62 +1,53 @@
-# 📌 Portfolio Personnel avec Next.js
+# Portfolio de Nolhan Bilyj
 
-Ce projet est un portfolio personnel conçu avec **Next.js**, en utilisant **Shadcn** et **Aeternity UI** pour un design moderne et réactif. Il met en avant vos compétences, projets et expériences professionnelles à travers une interface élégante.
+Mon portfolio, en français et en anglais : [portfolio-nolhanbilyj.vercel.app](https://portfolio-nolhanbilyj.vercel.app)
 
----
+Next.js 14, React 18, TypeScript et Tailwind CSS. Animations avec GSAP, formulaire de contact avec Nodemailer, tests avec Vitest.
 
-## 🚀 Fonctionnalités
+## Lancer en local
 
-- **UI moderne :** Utilisation de **Shadcn** et **Aeternity UI** pour un design épuré.
-- **Responsive Design :** Adapté aux mobiles, tablettes et ordinateurs.
-- **SEO Friendly :** Optimisé pour les moteurs de recherche.
-- **Accessibilité :** Respect des meilleures pratiques pour une expérience utilisateur inclusive.
+Prérequis : Node.js 22.
 
----
+```bash
+git clone https://github.com/Nolhan-B/Portfolio-nolhanbilyj.git
+cd Portfolio-nolhanbilyj
+npm install
+npm run dev
+```
 
-## 🛠️ Technologies utilisées
+Le site s'ouvre sur <http://localhost:3000>.
 
-- **[Next.js](https://nextjs.org/):** Framework React performant.
-- **[Shadcn](https://shadcn.dev/):** Composants UI préconstruits et personnalisables.
-- **[Aeternity UI](https://aceternity.dev/):** Système de design élégant et modulable.
-- **Nodemailer:** Envoie facile d'email pour mon formulaire de contact.
-- **TypeScript:** Typage statique pour un code fiable.
-- **Tailwind CSS:** Framework CSS utilitaire rapide et puissant.
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | serveur de développement |
+| `npm test` | tests |
+| `npm run lint` | ESLint |
+| `npm run build` | build de production |
 
----
+## Variables d'environnement
 
-## 📦 Installation
+À mettre dans `.env.local`. Le site fonctionne sans, sauf l'envoi du formulaire.
 
-### Pré-requis
-- **Node.js** : [Télécharger ici](https://nodejs.org/)
-- **npm** ou **yarn**
+| Variable | Rôle |
+|---|---|
+| `AUTH_EMAIL_USER`, `AUTH_EMAIL_PASS` | compte qui envoie les messages du formulaire de contact |
+| `GITHUB_TOKEN` | facultatif, relève la limite de requêtes vers GitHub |
 
-### Étapes
+## Ajouter un projet
 
-1. **Cloner le projet**
-   ```bash
-   git clone https://github.com/Nolhan-B/Portfolio.git
-   cd Portfolio
+- **Depuis GitHub** : ajouter un fichier `portfolio.json` au dépôt du projet. Le site le lit tout seul, environ une fois par heure. Format : [docs/portfolio-json.md](docs/portfolio-json.md).
+- **À la main** (projet privé ou client) : `data/projects.ts` pour le français, `data/projects.en.ts` pour l'anglais. Une traduction manquante fait échouer le build.
 
-2. **Installer les dépendances**
+Les captures vont dans `public/projects/` et se déclarent dans `data/projects.ts`.
 
-    *Avec node*
-    ```bash
-    npm install
-   ```
-    *Ou avec yarn*
-    ```bash
-    yarn install
-    ```
+## Organisation
 
-3. **Lancer le serveur de développement**
-   *Avec node*
-    ```bash
-    npm run dev
-   ```
-   *Ou avec yarn*
-    ```bash
-    yarn run dev
-    ```
-4. **Accéder à l'application**
+```
+app/                   pages (/ et /en) et envoi du formulaire
+components/site/       sections du site
+data/                  textes et projets, dans les deux langues
+lib/github-projects/   lecture des portfolio.json sur GitHub
+docs/                  format du portfolio.json
+```
 
-Ouvrez ***http://localhost:3000*** dans votre navigateur pour voir mon portfolio.
+La branche `develop` est celle de production : chaque push la met en ligne sur Vercel.
