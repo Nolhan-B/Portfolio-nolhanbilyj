@@ -6,6 +6,8 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import type { Project } from "@/data/projects";
 import { useLang } from "@/lib/i18n";
 import { TitleParts } from "@/components/site/useReveal";
+import CardTitle from "@/components/site/CardTitle";
+import { lastCardSpan } from "@/components/site/last-card-span";
 import Gallery from "@/components/site/Gallery";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -160,14 +162,14 @@ export default function Projects42() {
                 key={p.slug}
                 data-card
                 {...(p.links?.github ? { href: p.links.github, target: "_blank", rel: "noreferrer" } : {})}
-                className="group flex min-h-[15rem] flex-col justify-between bg-ink p-5 transition-colors hover:grain-bg hover:text-on-grain"
+                className="group flex min-h-[15rem] flex-col justify-between gap-6 bg-ink p-5 transition-colors hover:grain-bg hover:text-on-grain"
               >
                 <div className="flex items-start justify-between font-mono text-[11px] uppercase tracking-wider opacity-60">
                   <span>{p.period}</span>
                   {p.links?.github && <span className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>}
                 </div>
                 <div>
-                  <h3 className="font-display mb-3 text-[2.6rem] leading-none sm:text-5xl">{p.title}</h3>
+                  <CardTitle>{p.title}</CardTitle>
                   <p className="text-sm leading-snug opacity-80">{p.tagline}</p>
                   <p className="mt-3 font-mono text-[11px] uppercase tracking-wider opacity-60">{p.stack.join(" · ")}</p>
                 </div>
@@ -179,7 +181,7 @@ export default function Projects42() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="group flex min-h-[15rem] flex-col justify-between bg-ink p-5 transition-colors hover:grain-bg hover:text-on-grain"
+            className={`group flex min-h-[15rem] flex-col justify-between gap-6 bg-ink p-5 transition-colors hover:grain-bg hover:text-on-grain ${lastCardSpan(others.length + 1, 4)}`}
           >
             <div className="flex items-start justify-between font-mono text-[11px] uppercase tracking-wider opacity-60">
               <span>{t.p42.rest}</span>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import CardTitle from "@/components/site/CardTitle";
+import { lastCardSpan } from "@/components/site/last-card-span";
 import Gallery from "@/components/site/Gallery";
 import type { Project } from "@/data/projects";
 import { TitleParts, useReveal } from "@/components/site/useReveal";
@@ -107,7 +109,7 @@ export default function ProjectsPro() {
       <div className="mt-16 md:mt-24">
         <p className="mb-6 font-mono text-[11px] uppercase tracking-wider md:text-xs">{t.work.also}</p>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-px border border-ink bg-ink sm:grid-cols-2 lg:grid-cols-3">
-          {others.map((p) => {
+          {others.map((p, i) => {
             const href = p.links?.site;
             const Tag = href ? "a" : "div";
             return (
@@ -115,14 +117,16 @@ export default function ProjectsPro() {
                 key={p.slug}
                 data-reveal
                 {...(href ? { href, target: "_blank", rel: "noreferrer" } : {})}
-                className="group flex min-h-[14rem] flex-col justify-between bg-paper p-5 transition-colors hover:grain-bg hover:text-on-grain"
+                className={`group flex min-h-[14rem] flex-col justify-between gap-6 bg-paper p-5 transition-colors hover:grain-bg hover:text-on-grain ${
+                  i === others.length - 1 ? lastCardSpan(others.length, 3) : ""
+                }`}
               >
                 <div className="flex items-start justify-between font-mono text-[11px] uppercase tracking-wider opacity-60">
                   <span>{p.context}</span>
                   {href && <span className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>}
                 </div>
                 <div>
-                  <h3 className="font-display mb-3 text-[2.6rem] leading-none sm:text-5xl">{p.title}</h3>
+                  <CardTitle>{p.title}</CardTitle>
                   <p className="text-sm leading-snug opacity-80">{p.tagline}</p>
                   <p className="mt-3 font-mono text-[11px] uppercase tracking-wider opacity-60">{p.stack.join(" · ")}</p>
                 </div>
