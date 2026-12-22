@@ -9,6 +9,7 @@ import Stack from "@/components/site/Stack";
 import Contact from "@/components/site/Contact";
 import { LangProvider, useLang } from "@/lib/i18n";
 import type { Lang } from "@/data/content";
+import type { SyncedProject } from "@/lib/github-projects/manifest";
 
 function Sections() {
   const { lang } = useLang();
@@ -25,9 +26,9 @@ function Sections() {
   );
 }
 
-export default function Site({ lang }: { lang: Lang }) {
+export default function Site({ lang, synced }: { lang: Lang; synced: SyncedProject[] }) {
   return (
-    <LangProvider lang={lang}>
+    <LangProvider lang={lang} synced={synced}>
       <Header />
       <Sections />
     </LangProvider>

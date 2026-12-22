@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useLayoutEffect, useMemo, useRe
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { getContent, type Content, type Lang } from "@/data/content";
 import { ui, type UI } from "@/data/ui";
+import type { SyncedProject } from "@/lib/github-projects/manifest";
 
 export const LANG_STORAGE_KEY = "lang";
 export const pathFor = (lang: Lang) => (lang === "en" ? "/en" : "/");
@@ -29,7 +30,15 @@ function readingAnchor(): Anchor {
   return anchor;
 }
 
-export function LangProvider({ lang: initial, children }: { lang: Lang; children: React.ReactNode }) {
+export function LangProvider({
+  lang: initial,
+  synced,
+  children,
+}: {
+  lang: Lang;
+  synced: SyncedProject[];
+  children: React.ReactNode;
+}) {
   const [lang, setLangState] = useState<Lang>(initial);
   const anchor = useRef<Anchor | null>(null);
 
@@ -62,7 +71,7 @@ export function LangProvider({ lang: initial, children }: { lang: Lang; children
     requestAnimationFrame(() => ScrollTrigger.refresh());
   }, [lang]);
 
-  const value = useMemo(() => ({ lang, t: ui[lang], content: getContent(lang), setLang }), [lang, setLang]);
+  const value = useMemo(() => ({ lang, t: ui[lang], content: getContent(lang, synced), setLang }), [lang, synced, setLang]);
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>;
 }
 
