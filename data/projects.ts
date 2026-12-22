@@ -38,7 +38,7 @@ export const profile = {
   location: "Belfort / Mulhouse",
   email: "nolhanbil@gmail.com",
   phone: "06 69 45 09 03",
-  linkedin: "https://www.linkedin.com/in/nolhan-bilyj-27a546341/",
+  linkedin: "https://www.linkedin.com/in/nolhan-bilyj/",
   github: "https://github.com/Nolhan-B",
   cv: "/BILYJ-Nolhan-CV.pdf",
   birthDate: "2005-08-11",
