@@ -21,12 +21,6 @@ export type ExperienceText = {
 export const profileEn = {
   role: "Software developer",
   focus: ["Full-stack", "Backend", "AI"],
-  status: "Open to apprenticeship",
-  alternance: {
-    start: "January 2027",
-    rhythm: "3\u00a0weeks at the company\u00a0/ 1\u00a0week at school",
-    duration: "2 years",
-  },
   languages: ["French (native)", "English (C1)", "Spanish (B1)"],
 };
 

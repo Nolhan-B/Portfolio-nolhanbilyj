@@ -3,7 +3,6 @@ import nodemailer from "nodemailer";
 
 // Sujets proposés par le formulaire de contact
 const subjectMapping: Record<string, string> = {
-  alternance: "Alternance",
   freelance: "Projet freelance",
   autre: "Autre",
 };

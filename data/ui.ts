@@ -6,7 +6,7 @@ const fr = {
   meta: {
     title: "Nolhan Bilyj — Développeur logiciel",
     description:
-      "Développeur logiciel full-stack, backend et IA. Étudiant à 42 Mulhouse, en recherche d'alternance dès janvier 2027. Projets 42, projets clients et parcours.",
+      "Développeur logiciel full-stack, backend et IA. Étudiant à 42 Mulhouse et freelance. Projets 42, projets clients et parcours.",
   },
   nav: {
     about: "Parcours",
@@ -26,10 +26,7 @@ const fr = {
     student: "Étudiant à 42 Mulhouse",
     scroll: "Scroll ↓",
     intro:
-      "Je conçois des applications de bout en bout, du modèle métier jusqu'à l'interface. Étudiant à 42 Mulhouse et freelance depuis 2025, je cherche une alternance en développement full-stack, backend ou IA.",
-    alternance: "Alternance",
-    from: "Dès",
-    rhythmShort: "3 sem. entreprise · 1 sem. école",
+      "Je conçois des applications de bout en bout, du modèle métier jusqu'à l'interface. Je suis étudiant à 42 Mulhouse et freelance depuis 2025.",
     seeProjects: "Voir les projets ↓",
     cv: "CV (PDF) ↗",
   },
@@ -71,10 +68,7 @@ const fr = {
   stack: { label: "(05) Outils du quotidien", title: [{ text: "Stack" }] as TitlePart[] },
   contact: {
     label: "(06) Contact",
-    title: [{ text: "Une alternance ?" }, { text: "Parlons-en.", grain: true }] as TitlePart[],
-    start: "Début",
-    rhythm: "Rythme",
-    duration: "Durée",
+    title: [{ text: "Un projet ?" }, { text: "Parlons-en.", grain: true }] as TitlePart[],
     byEmail: "Par email",
     orForm: "Ou via ce formulaire",
     phone: "Téléphone",
@@ -83,7 +77,7 @@ const fr = {
   },
   form: {
     subject: "Sujet",
-    subjects: { alternance: "Alternance", freelance: "Projet freelance", autre: "Autre" } as Record<string, string>,
+    subjects: { freelance: "Projet freelance", autre: "Autre" } as Record<string, string>,
     name: "Nom / entreprise",
     email: "Email",
     message: "Message",
@@ -107,7 +101,7 @@ const en: UI = {
   meta: {
     title: "Nolhan Bilyj — Software developer",
     description:
-      "Full-stack, backend and AI software developer. Student at 42 Mulhouse, looking for an apprenticeship starting January 2027. 42 projects, client work and background.",
+      "Full-stack, backend and AI software developer. Student at 42 Mulhouse and freelancer. 42 projects, client work and background.",
   },
   nav: {
     about: "About",
@@ -127,10 +121,7 @@ const en: UI = {
     student: "Student at 42 Mulhouse",
     scroll: "Scroll ↓",
     intro:
-      "I build applications end to end, from the domain model to the interface. A student at 42 Mulhouse and a freelancer since 2025, I'm looking for an apprenticeship in full-stack, backend or AI development.",
-    alternance: "Apprenticeship",
-    from: "From",
-    rhythmShort: "3 wks company · 1 wk school",
+      "I build applications end to end, from the domain model to the interface. I'm a student at 42 Mulhouse and have been freelancing since 2025.",
     seeProjects: "See projects ↓",
     cv: "CV (PDF · FR) ↗",
   },
@@ -172,10 +163,7 @@ const en: UI = {
   stack: { label: "(05) Everyday tools", title: [{ text: "Stack" }] },
   contact: {
     label: "(06) Contact",
-    title: [{ text: "Apprenticeship?" }, { text: "Let's talk.", grain: true }],
-    start: "Start",
-    rhythm: "Schedule",
-    duration: "Duration",
+    title: [{ text: "Got a project?" }, { text: "Let's talk.", grain: true }],
     byEmail: "By email",
     orForm: "Or use this form",
     phone: "Phone",
@@ -184,7 +172,7 @@ const en: UI = {
   },
   form: {
     subject: "Subject",
-    subjects: { alternance: "Apprenticeship", freelance: "Freelance project", autre: "Other" },
+    subjects: { freelance: "Freelance project", autre: "Other" },
     name: "Name / company",
     email: "Email",
     message: "Message",

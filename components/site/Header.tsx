@@ -114,7 +114,7 @@ export default function Header() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
               </span>
-              {profile.status}
+              {t.nav.contactMe}
             </a>
             <button
               onClick={() => setOpen((o) => !o)}

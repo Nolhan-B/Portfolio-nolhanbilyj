@@ -21,7 +21,7 @@ export default function Contact() {
     <section ref={root} id="contact" className="flex min-h-[100svh] flex-col justify-between px-4 pt-24 md:px-8 md:pt-32">
       <div>
         <p className="mb-6 font-mono text-[11px] uppercase tracking-wider md:text-xs">{t.contact.label}</p>
-        {/* « Apprenticeship? » est un seul long mot : taille calée pour tenir sur une ligne */}
+        {/* Taille calée pour que chaque partie du titre tienne sur une ligne */}
         <h2
           data-title
           className={`font-display ${lang === "en" ? "text-[11.4vw] md:text-[11.5vw]" : "text-[14.8vw] md:text-[12.5vw]"}`}
@@ -29,19 +29,6 @@ export default function Contact() {
         >
           <TitleParts parts={t.contact.title} />
         </h2>
-
-        <dl data-reveal className="mt-12 grid gap-px border border-ink bg-ink sm:grid-cols-3 md:mt-16">
-          {[
-            [t.contact.start, profile.alternance.start],
-            [t.contact.rhythm, profile.alternance.rhythm],
-            [t.contact.duration, profile.alternance.duration],
-          ].map(([term, value], i) => (
-            <div key={term} className={`p-5 ${i === 0 ? "grain-bg text-on-grain" : "bg-paper"}`}>
-              <dt className="font-mono text-[11px] uppercase tracking-wider opacity-60">{term}</dt>
-              <dd className="font-display-wide mt-2 text-lg md:text-xl">{value}</dd>
-            </div>
-          ))}
-        </dl>
 
         <div className="mt-12 grid gap-12 md:mt-16 lg:grid-cols-12 lg:gap-10">
           <div data-reveal className="lg:col-span-5">

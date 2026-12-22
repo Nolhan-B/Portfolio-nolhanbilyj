@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { useLang } from "@/lib/i18n";
 
-const subjects = ["alternance", "freelance", "autre"];
+const subjects = ["freelance", "autre"];
 
 const field =
   "w-full border border-ink/30 bg-transparent px-4 py-3 text-base outline-none transition-colors placeholder:opacity-40 focus:border-ink";
 const label = "mb-2 block font-mono text-[11px] uppercase tracking-wider opacity-60";
 
 export default function ContactForm() {
-  const [subject, setSubject] = useState("alternance");
+  const [subject, setSubject] = useState("freelance");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [error, setError] = useState("");
   const { t, lang } = useLang();

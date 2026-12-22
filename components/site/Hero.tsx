@@ -105,16 +105,6 @@ export default function Hero() {
           </div>
           <div data-fade className="md:col-span-5 md:col-start-8">
             <p className="text-lg font-medium leading-snug md:text-xl">{t.hero.intro}</p>
-            <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-wider md:text-xs">
-              <span className="text-grain grain-tight font-bold">{t.hero.alternance}</span>
-              <span>
-                {t.hero.from} {profile.alternance.start}
-              </span>
-              <span className="opacity-40">/</span>
-              <span>{t.hero.rhythmShort}</span>
-              <span className="opacity-40">/</span>
-              <span>{profile.alternance.duration}</span>
-            </p>
             <div className="mt-6 flex flex-wrap gap-3 font-mono text-xs uppercase tracking-wider">
               <a href="#projets-42" className="bg-ink px-5 py-3 text-paper transition-colors hover:grain-bg hover:text-on-grain">
                 {t.hero.seeProjects}
